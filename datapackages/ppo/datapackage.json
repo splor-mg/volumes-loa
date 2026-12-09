@@ -386,9 +386,6 @@
             "constraints": {
               "required": true,
               "pattern": "^(0|[1-9]\\d{9,12}|[1-9]\\.[1-9]\\.[1-9]\\.[1-9]\\.\\d{2}\\.\\d\\.[1-9]\\.\\d{2}\\.\\d{3})$"
-            },
-            "replace": {
-              "[.]": ""
             }
           },
           {
@@ -802,7 +799,12 @@
           },
           {
             "name": "asps",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Ações e Serviços Públicos de Saúde (ASPS)",
+            "description": "Indica se o registro compõe o cálculo do cumprimento do percentual mínimo de aplicação em Ações e Serviços Públicos de Saúde (ASPS). Para receitas, identifica as que integram a base de cálculo do mínimo. Para despesas, identifica as que podem ser computadas para fins do mínimo constitucional.\nA CF/88 determina que os Estados apliquem anualmente em ASPS recursos mínimos derivados da aplicação de percentuais sobre o produto da arrecadação dos impostos a que se refere o art. 155 e dos recursos de que tratam os arts. 157 e 159, inciso I, alínea a, e inciso II, deduzidas as parcelas transferidas aos Municípios.\nA LC 141/2012 regulamentou a CF/88 e estabeleceu as normas de cálculo do montante mínimo a ser aplicado, bem como o percentual mínimo de 12% ao ano.\nDe 2008 a 2011, as despesas da COPASA foram consideradas no atendimento constitucional. Como essas despesas não constam no orçamento fiscal, não podem ser obtidas nas bases de execução da despesa.\nA partir de 2023, considera-se que toda a despesa para o cumprimento do mínimo deve ser realizada na Fonte 10. Eventuais despesas realizadas na Fonte 15 não são computadas.\nAssume `True` quando o registro se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
@@ -1656,11 +1658,21 @@
           },
           {
             "name": "asps",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Ações e Serviços Públicos de Saúde (ASPS)",
+            "description": "Indica se o registro compõe o cálculo do cumprimento do percentual mínimo de aplicação em Ações e Serviços Públicos de Saúde (ASPS). Para receitas, identifica as que integram a base de cálculo do mínimo. Para despesas, identifica as que podem ser computadas para fins do mínimo constitucional.\nA CF/88 determina que os Estados apliquem anualmente em ASPS recursos mínimos derivados da aplicação de percentuais sobre o produto da arrecadação dos impostos a que se refere o art. 155 e dos recursos de que tratam os arts. 157 e 159, inciso I, alínea a, e inciso II, deduzidas as parcelas transferidas aos Municípios.\nA LC 141/2012 regulamentou a CF/88 e estabeleceu as normas de cálculo do montante mínimo a ser aplicado, bem como o percentual mínimo de 12% ao ano.\nDe 2008 a 2011, as despesas da COPASA foram consideradas no atendimento constitucional. Como essas despesas não constam no orçamento fiscal, não podem ser obtidas nas bases de execução da despesa.\nA partir de 2023, considera-se que toda a despesa para o cumprimento do mínimo deve ser realizada na Fonte 10. Eventuais despesas realizadas na Fonte 15 não são computadas.\nAssume `True` quando o registro se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ibs_principal",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "IBS - Principal",
+            "description": "Indica se a receita corresponde à arrecadação principal do Imposto sobre Bens e Serviços (IBS), instituído pela EC 132/2023 (Reforma Tributária) e regulamentado pela LC 214/2025.\nNão inclui multas e juros de mora, dívida ativa nem multas e juros de mora da dívida ativa (natureza de receita 11165001).\nAplica-se a partir do exercício de 2026.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ibs_mjm",
@@ -1676,11 +1688,21 @@
           },
           {
             "name": "ibs",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Imposto sobre Bens e Serviços (IBS)",
+            "description": "Indica se a receita corresponde à arrecadação do Imposto sobre Bens e Serviços (IBS), instituído pela EC 132/2023 (Reforma Tributária) e regulamentado pela LC 214/2025.\nConsidera a arrecadação bruta, que inclui principal, multas e juros de mora, dívida ativa e multas e juros de mora da dívida ativa (naturezas de receita 11165001 a 11165004).\nAplica-se a partir do exercício de 2026.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "icms_principal",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "ICMS - Principal",
+            "description": "Indica se a receita corresponde à arrecadação principal do Imposto sobre Operações Relativas à Circulação de Mercadorias e sobre Prestações de Serviços de Transporte Interestadual e Intermunicipal e de Comunicação (ICMS), incluindo a parcela destinada ao Fundo de Erradicação da Miséria (FEM).\nNão inclui multas e juros de mora, dívida ativa nem multas e juros de mora da dívida ativa.\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "icms_mjm",
@@ -1696,11 +1718,21 @@
           },
           {
             "name": "icms",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "ICMS - Bruto",
+            "description": "Indica se a receita corresponde à arrecadação bruta do Imposto sobre Operações Relativas à Circulação de Mercadorias e sobre Prestações de Serviços de Transporte Interestadual e Intermunicipal e de Comunicação (ICMS).\nInclui principal, multas e juros de mora, dívida ativa e multas e juros de mora da dívida ativa, além da parcela destinada ao Fundo de Erradicação da Miséria (FEM).\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ipva_principal",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "IPVA - Principal",
+            "description": "Indica se a receita corresponde à arrecadação principal do Imposto sobre a Propriedade de Veículos Automotores (IPVA).\nNão inclui multas e juros de mora, dívida ativa nem multas e juros de mora da dívida ativa.\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ipva_mjm",
@@ -1716,11 +1748,21 @@
           },
           {
             "name": "ipva",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "IPVA - Bruto",
+            "description": "Indica se a receita corresponde à arrecadação bruta do Imposto sobre a Propriedade de Veículos Automotores (IPVA).\nInclui principal, multas e juros de mora, dívida ativa e multas e juros de mora da dívida ativa.\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "irrf_principal",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "IRRF - Principal",
+            "description": "Indica se a receita corresponde à arrecadação principal do Imposto de Renda Retido na Fonte (IRRF) pertencente ao Estado.\nNão inclui multas e juros de mora, dívida ativa nem multas e juros de mora da dívida ativa.\nA identificação considera a mudança na codificação das naturezas de receita ocorrida em 2018.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "irrf_mjm",
@@ -1736,11 +1778,21 @@
           },
           {
             "name": "irrf",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "IRRF - Bruto",
+            "description": "Indica se a receita corresponde à arrecadação bruta do Imposto de Renda Retido na Fonte (IRRF) pertencente ao Estado.\nInclui principal, multas e juros de mora, dívida ativa e multas e juros de mora da dívida ativa.\nA identificação considera a mudança na codificação das naturezas de receita ocorrida em 2018. Até 2017, apenas a arrecadação principal é identificada.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "itcd_principal",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "ITCD - Principal",
+            "description": "Indica se a receita corresponde à arrecadação principal do Imposto sobre Transmissão Causa Mortis e Doação de Quaisquer Bens ou Direitos (ITCD).\nNão inclui multas e juros de mora, dívida ativa nem multas e juros de mora da dívida ativa.\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023. Em 2007, inclui também a natureza usada para registrar a cota-parte do FUNDEB.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "itcd_mjm",
@@ -1756,7 +1808,12 @@
           },
           {
             "name": "itcd",
-            "type": "boolean"
+            "type": "boolean",
+            "title": "ITCD - Bruto",
+            "description": "Indica se a receita corresponde à arrecadação bruta do Imposto sobre Transmissão Causa Mortis e Doação de Quaisquer Bens ou Direitos (ITCD).\nInclui principal, multas e juros de mora, dívida ativa e multas e juros de mora da dívida ativa.\nA identificação considera as mudanças na codificação das naturezas de receita ocorridas em 2018 e 2023. Em 2007, inclui também as naturezas usadas para registrar a cota-parte do FUNDEB, que passou a incluir o ITCD na base de cálculo.\nAssume `True` quando a receita se enquadra nessa situação e `False` caso contrário.\n",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "fpe_principal",
@@ -1797,9 +1854,9 @@
             "name": "uo_financiadora_cod",
             "type": "string",
             "title": "Unidade Orçamentária Financiadora - Código",
-            "description": ".\n",
+            "description": "Código de unidade orçamentária que financia despesas de outro orgão por meio do repasse da receita arrecadada.\n",
             "constraints": {
-              "pattern": "^[1-9]\\d{3}$"
+              "pattern": "^(0|[1-9]\\d{3})$"
             }
           },
           {
@@ -1815,7 +1872,7 @@
             "name": "uo_financiadora_nome",
             "type": "string",
             "title": "Unidade Orçamentária Financiadora - Nome",
-            "description": ".\n",
+            "description": "Nome da unidade orçamentária que financia despesas de outro órgão por meio do repasse da receita arrecadada.\n",
             "constraints": {
               "maxLength": 500
             }
@@ -1843,6 +1900,24 @@
             "type": "string",
             "title": "Unidade Orçamentária Beneficiada - Nome",
             "description": ".\n",
+            "constraints": {
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "categoria_cod",
+            "type": "string",
+            "title": "Categoria Econômica - Código",
+            "description": "Código da categoria econômica.\n",
+            "constraints": {
+              "pattern": "^(1|2|3|4|7|9)$"
+            }
+          },
+          {
+            "name": "categoria_desc",
+            "type": "string",
+            "title": "Categoria Econômica Despesa - Desc",
+            "description": "Descrição da categoria econômica da despesa.\n",
             "constraints": {
               "maxLength": 500
             }
@@ -2226,32 +2301,32 @@
           },
           {
             "name": "programa_exclusao",
-            "type": "string",
+            "type": "boolean",
             "title": "Exclusão Lógica do Programa",
             "description": ".\n",
-            "constraints": {
-              "maxLength": 10
-            }
-          },
-          {
-            "name": "programa_justificativa_exclusao",
-            "type": "string",
-            "title": "Justificativa de Exclusão do Programa",
-            "description": ".\n"
+            "trueValues": [
+              "S"
+            ],
+            "falseValues": [
+              "N"
+            ]
           },
           {
             "name": "programa_novo",
-            "type": "string",
+            "type": "boolean",
             "title": "Programa Novo",
             "description": ".\n",
-            "constraints": {
-              "maxLength": 10
-            }
+            "trueValues": [
+              "S"
+            ],
+            "falseValues": [
+              "N"
+            ]
           },
           {
-            "name": "programa_justificativa_inclusao",
+            "name": "programa_justificativa_inclusao_exclusao",
             "type": "string",
-            "title": "Justificativa de Inclusão do Programa",
+            "title": "Justificativa de Inclusão ou Exclusão do Programa",
             "description": ".\n"
           },
           {
@@ -2267,12 +2342,6 @@
             ]
           },
           {
-            "name": "acao_justificativa_exclusao",
-            "type": "string",
-            "title": "Justificativa de Exclusão da Ação",
-            "description": ".\n"
-          },
-          {
             "name": "acao_novo",
             "type": "boolean",
             "title": "Nova Ação",
@@ -2285,9 +2354,9 @@
             ]
           },
           {
-            "name": "acao_justificativa_inclusao",
+            "name": "acao_justificativa_inclusao_exclusao",
             "type": "string",
-            "title": "Justificativa de Inclusão da Ação",
+            "title": "Justificativa de Inclusão ou Exclusão da Ação",
             "description": ".\n"
           },
           {
@@ -2453,12 +2522,12 @@
       ]
     }
   ],
-  "updated_at": "2026-11-17T13:36:21",
+  "updated_at": "2026-12-04T16:07:06",
   "remote": {
     "host": "raw.githubusercontent.com",
     "user": "splor-mg",
     "repo": "dados-ppo-2027",
-    "ref": "main",
-    "sha": "14ec29744f590e4c73632786bf3031d4e5b49be1"
+    "ref": "6a3d16c2ac0b61d8a7d5e54783d175025024f9fe",
+    "sha": "6a3d16c2ac0b61d8a7d5e54783d175025024f9fe"
   }
 }

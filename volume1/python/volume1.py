@@ -57,7 +57,7 @@ colunas = ['uo_cod', 'funcao_cod', 'subfuncao_cod', 'programa_cod', 'acao_cod', 
 fiscal_investimento = pd.concat([despesa.rename(columns={'especificacao': 'acao_desc'})[colunas],
                                  investimento[colunas]], ignore_index=True)
 
-memoria = pd.read_excel('datapackages/apoio/data-raw/memoria_calculo.xlsx',
+memoria = pd.read_excel('datapackages/apoio/data/memoria_calculo.xlsx',
                         sheet_name=['criança e adolescente', 'segurança alimentar'])
 
 crianca = memoria['criança e adolescente'].rename(

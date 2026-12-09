@@ -330,9 +330,9 @@ adiciona_desc_volumes = function(base, column) {
 
 
 base_legal <- function(id_demonstrativo) {
-  banco <- "datapackages/apoio/data-raw/desc_base_legal_demonstrativos.xlsx"
-  base_legal <- as.data.table(readxl::read_excel(banco, sheet = "base_legal"))
-  result <- base_legal[cod == id_demonstrativo, legislacao]
+  banco <- "datapackages/apoio/data/desc_base_legal_demonstrativos.csv"
+  base_legal <- fread(banco, encoding = "UTF-8")
+  result <- base_legal[tabela_volume1_nome == id_demonstrativo, legislacao]
   if(identical(result, character(0))) {
     msg <- glue::glue("Faltando base legal do demonstrativo {id_demonstrativo} na planilha {banco}")
     stop(msg)

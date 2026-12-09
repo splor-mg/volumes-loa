@@ -1,7 +1,7 @@
 [packages]
 
 [packages.ppo]
-path = "https://raw.githubusercontent.com/splor-mg/dados-ppo-2027/14ec29744f590e4c73632786bf3031d4e5b49be1/datapackage.json"
+path = "https://raw.githubusercontent.com/splor-mg/dados-ppo-2027/6a3d16c2ac0b61d8a7d5e54783d175025024f9fe/datapackage.json"
 resources = [
   "classificacao_despesa",
   "classificacao_fonte",
@@ -24,7 +24,7 @@ path = "https://raw.githubusercontent.com/splor-mg/dados-classificadores/49e346a
 resources = ["grupo_categoria", "programa", "uo", "receita"]
 
 [packages.apoio]
-path = "https://raw.githubusercontent.com/splor-mg/dados-volumes-loa/60350bfb237c0f0436abbede9bbecfa89447bd0b/datapackage.yaml"
+path = "https://raw.githubusercontent.com/splor-mg/dados-apoio-loa/c8260dff5e19873e78861542a7ac428c6e20888d/datapackage.json"
 resources = ["desc_base_legal_demonstrativos", "ffp_acoes", "memoria_calculo", "demonstrativo_despesas_obrigatorias"]
 
 [packages.fonte_stn]

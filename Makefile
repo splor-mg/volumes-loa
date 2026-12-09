@@ -134,7 +134,7 @@ pdf/volume2.pdf: $(DEPENDENCIAS_V2)
 	@python3 -m volume2.jinja2.volume2 2> logs/warningsV2.Rout
 	@echo "---------------------------------------------------------------"
 
-volume2/data/*.txt: volume2/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/planejamento_acao.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/orcamento_repasse.csv $(PPO)/classificacao_receita.csv datapackages/apoio/data-raw/FFP_acoes.xlsx
+volume2/data/*.txt: volume2/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/planejamento_acao.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/orcamento_repasse.csv $(PPO)/classificacao_receita.csv datapackages/apoio/data/ffp_acoes.csv
 	@echo "Atualizando volume2/data/ sumario.txt e tabela1/*.txt a tabela5/*.txt..."
 	@python3 -m volume2.python.volume2 2> logs/logv2.Rout
 
@@ -164,11 +164,11 @@ pdf/tabela33.pdf: volume3/data/consolidado/t2_investimentos_empresa_detalhamento
 	@python3 -m volume1.jinja2.volume1 tabela33 2>> logs/warningsV1.Rout
 	@echo "---------------------------------------------------------------"
 
-pdf/tabela40.pdf: datapackages/apoio/data-raw/demonstrativo_despesas_obrigatorias.csv volume1/jinja2/tabela40.tex.j2 $(DEPENDENCIAS_V1)
+pdf/tabela40.pdf: datapackages/apoio/data/demonstrativo_despesas_obrigatorias.csv volume1/jinja2/tabela40.tex.j2 $(DEPENDENCIAS_V1)
 	@python3 -m volume1.jinja2.volume1 tabela40 2>> logs/warningsV1.Rout
 	@echo "---------------------------------------------------------------"
 
-$(subst volume1/data/,volume1/%/,$(TXT_PYTHON_V1)): volume1/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/orcamento_despesa_investimento.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv $(PPO)/planejamento_acao.csv datapackages/apoio/data-raw/memoria_calculo.xlsx utils/volume1/indice_crianca_adolescente.txt
+$(subst volume1/data/,volume1/%/,$(TXT_PYTHON_V1)): volume1/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/orcamento_despesa_investimento.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv $(PPO)/planejamento_acao.csv datapackages/apoio/data/memoria_calculo.xlsx utils/volume1/indice_crianca_adolescente.txt
 	@echo "Atualizando volume1/data/ tabelas em Python..."
 	@python3 -m volume1.python.volume1 2>> logs/logv1.Rout
 

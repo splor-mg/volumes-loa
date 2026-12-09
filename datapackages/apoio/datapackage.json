@@ -1,152 +1,253 @@
 {
-  "name": "volumes-loa-dados",
+  "name": "dados_apoio_loa",
+  "title": "Tabelas auxiliares de apoio à geração dos volumes da LOA e do PPAG do exercício 2027",
   "resources": [
     {
-      "name": "ffp_acoes",
+      "name": "demonstrativo_despesas_obrigatorias",
       "type": "table",
-      "path": "data-raw/FFP_acoes.xlsx",
+      "path": "data/demonstrativo_despesas_obrigatorias.csv",
       "scheme": "file",
-      "format": "xlsx",
-      "mediatype": "application/vnd.ms-excel",
+      "format": "csv",
+      "mediatype": "text/csv",
       "encoding": "utf-8",
+      "hash": "sha256:30a8ebcb6cfa41220d631aef8939c9a69306c46daa225d3619f9bc785bd17098",
+      "bytes": 3710,
+      "fields": 9,
+      "rows": 31,
+      "dialect": {
+        "csv": {
+          "delimiter": ","
+        }
+      },
       "schema": {
         "fields": [
           {
-            "name": "COD_UO",
-            "type": "integer"
+            "name": "poder_desc",
+            "type": "string",
+            "title": "Poder Unidade Orçamentária - Descrição",
+            "description": "Descrição do Poder no qual a unidade orçamentária está incluída:\nLesgislativo, Judiciário, Executivo, Ministério Público.\n",
+            "constraints": {
+              "maxLength": 500
+            }
           },
           {
-            "name": "ACAO",
-            "type": "integer"
+            "name": "especificacao",
+            "type": "string",
+            "title": "Especificação",
+            "description": "Especificação.\n",
+            "constraints": {
+              "maxLength": 500
+            }
           },
           {
-            "name": "DESCRITIVO_ACAO",
-            "type": "string"
+            "name": "nivel",
+            "type": "integer",
+            "title": "Nível",
+            "description": "Nível hierárquico.\n",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "vlr_despesa_ano1",
+            "type": "number",
+            "title": "Valor Despesa Ano de Referência + 1 (R$)",
+            "description": "Valor, em reais, da despesa no ano de referência + 1.\n",
+            "constraints": {
+              "minimum": 0
+            },
+            "decimalChar": ","
+          },
+          {
+            "name": "vlr_percentual_ano1",
+            "type": "number",
+            "title": "Percentual Despesa Ano de Referência + 1 (%)",
+            "description": "Participação percentual da despesa no total no ano de referência + 1.\n",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "decimalChar": ","
+          },
+          {
+            "name": "vlr_despesa_ano2",
+            "type": "number",
+            "title": "Valor Despesa Ano de Referência + 2 (R$)",
+            "description": "Valor, em reais, da despesa no ano de referência + 2.\n",
+            "constraints": {
+              "minimum": 0
+            },
+            "decimalChar": ","
+          },
+          {
+            "name": "vlr_percentual_ano2",
+            "type": "number",
+            "title": "Percentual Despesa Ano de Referência + 2 (%)",
+            "description": "Participação percentual da despesa no total no ano de referência + 2.\n",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "decimalChar": ","
+          },
+          {
+            "name": "vlr_despesa_ano3",
+            "type": "number",
+            "title": "Valor Despesa Ano de Referência + 3 (R$)",
+            "description": "Valor, em reais, da despesa no ano de referência + 3.\n",
+            "constraints": {
+              "minimum": 0
+            },
+            "decimalChar": ","
+          },
+          {
+            "name": "vlr_percentual_ano3",
+            "type": "number",
+            "title": "Percentual Despesa Ano de Referência + 3 (%)",
+            "description": "Participação percentual da despesa no total no ano de referência + 3.\n",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "decimalChar": ","
           }
         ]
+      }
+    },
+    {
+      "name": "desc_base_legal_demonstrativos",
+      "type": "table",
+      "path": "data/desc_base_legal_demonstrativos.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "hash": "sha256:8f19e53d3d46703a26bb98f399b796a1a06e320418fda98e52d0caf629adb1ac",
+      "bytes": 6165,
+      "fields": 3,
+      "rows": 30,
+      "dialect": {
+        "csv": {
+          "delimiter": ","
+        }
       },
-      "sharepoint": {
-        "path": "https://cecad365.sharepoint.com/sites/SPLOR/",
-        "drive": "Documentos",
-        "item": "General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/FFP_acoes.xlsx"
+      "schema": {
+        "fields": [
+          {
+            "name": "tabela_volume1_nome",
+            "type": "string",
+            "title": "Tabela Volume 1 - Nome",
+            "description": "Nome da tabela do Volume 1 da LOA.\n",
+            "constraints": {
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "tabela_volume1_desc",
+            "type": "string",
+            "title": "Tabela Volume 1 - Descrição",
+            "description": "Descrição da tabela do Volume 1 da LOA.\n",
+            "constraints": {
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "legislacao",
+            "type": "string",
+            "title": "Legislação",
+            "description": "Base legal.\n",
+            "constraints": {
+              "maxLength": 500
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ffp_acoes",
+      "type": "table",
+      "path": "data/ffp_acoes.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "hash": "sha256:a6a795e429449a784eb21b9f1e6564c7a24c451353d169908934517b58abe0b0",
+      "bytes": 2882,
+      "fields": 3,
+      "rows": 59,
+      "dialect": {
+        "csv": {
+          "delimiter": ","
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "uo_cod",
+            "type": "number",
+            "title": "Unidade Orçamentária - Código",
+            "description": "Código representativo da unidade orçamentária.\n",
+            "constraints": {
+              "required": true,
+              "minimum": 1000,
+              "maximum": 9999
+            }
+          },
+          {
+            "name": "acao_cod",
+            "type": "number",
+            "title": "Ação - Código",
+            "description": "Código identificador do conjunto de operações, limitadas no tempo (projeto) ou realizadas de modo contínuo e permanente (atividade)\ndos quais resulta um produto final (projeto) ou necessárias à manutenção da ação governamental (atividade).\n",
+            "missingValues": [
+              "0",
+              ""
+            ],
+            "constraints": {
+              "minimum": 1000,
+              "maximum": 9999
+            }
+          },
+          {
+            "name": "acao_desc",
+            "type": "string",
+            "title": "Ação - Descrição",
+            "description": "Descrição do conjunto de operações, limitadas no tempo (projeto) ou realizadas de modo contínuo e permanente (atividade)\ndos quais resulta um produto final (projeto) ou necessárias à manutenção da ação governamental.\n",
+            "constraints": {
+              "maxLength": 500
+            }
+          }
+        ]
       }
     },
     {
       "name": "memoria_calculo",
       "type": "table",
-      "path": "data-raw/memoria_calculo.xlsx",
+      "path": "data/memoria_calculo.xlsx",
       "scheme": "file",
       "format": "xlsx",
-      "mediatype": "application/vnd.ms-excel",
+      "mediatype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "encoding": "utf-8",
       "schema": {
         "fields": [
           {
             "name": "ACAO_COD",
-            "type": "integer"
+            "type": "number"
           },
           {
             "name": "ACAO_DESC",
             "type": "string"
           }
         ]
-      },
-      "sharepoint": {
-        "path": "https://cecad365.sharepoint.com/sites/SPLOR/",
-        "drive": "Documentos",
-        "item": "General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/memoria_calculo.xlsx"
-      }
-    },
-    {
-      "name": "desc_base_legal_demonstrativos",
-      "type": "table",
-      "path": "data-raw/desc_base_legal_demonstrativos.xlsx",
-      "scheme": "file",
-      "format": "xlsx",
-      "mediatype": "application/vnd.ms-excel",
-      "encoding": "utf-8",
-      "schema": {
-        "fields": [
-          {
-            "name": "cod",
-            "type": "string"
-          },
-          {
-            "name": "desc",
-            "type": "string"
-          },
-          {
-            "name": "legislacao",
-            "type": "string"
-          }
-        ]
-      },
-      "sharepoint": {
-        "path": "https://cecad365.sharepoint.com/sites/SPLOR/",
-        "drive": "Documentos",
-        "item": "General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/desc_base_legal_demonstrativos.xlsx"
-      }
-    },
-    {
-      "name": "demonstrativo_despesas_obrigatorias",
-      "type": "table",
-      "path": "data-raw/demonstrativo_despesas_obrigatorias.csv",
-      "scheme": "file",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "encoding": "utf-8",
-      "schema": {
-        "fields": [
-          {
-            "name": "PODER",
-            "type": "string"
-          },
-          {
-            "name": "ESPECIFICACAO",
-            "type": "string"
-          },
-          {
-            "name": "NIVEL",
-            "type": "string"
-          },
-          {
-            "name": "DESPESA_ANO1",
-            "type": "string"
-          },
-          {
-            "name": "PERCENTUAL_ANO1",
-            "type": "string"
-          },
-          {
-            "name": "DESPESA_ANO2",
-            "type": "string"
-          },
-          {
-            "name": "PERCENTUAL_ANO2",
-            "type": "string"
-          },
-          {
-            "name": "DESPESA_ANO3",
-            "type": "string"
-          },
-          {
-            "name": "PERCENTUAL_ANO3",
-            "type": "string"
-          }
-        ]
-      },
-      "sharepoint": {
-        "path": "https://cecad365.sharepoint.com/sites/SPLOR/",
-        "drive": "Documentos",
-        "item": "General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/demonstrativo_despesas_obrigatorias.csv"
       }
     }
   ],
+  "owner_org": "secretaria-de-estado-de-planejamento-e-gestao-seplag",
+  "updated_at": "2026-12-09T07:46:48",
   "remote": {
     "host": "raw.githubusercontent.com",
     "user": "splor-mg",
-    "repo": "dados-volumes-loa",
-    "ref": "60350bfb237c0f0436abbede9bbecfa89447bd0b",
-    "sha": "60350bfb237c0f0436abbede9bbecfa89447bd0b"
+    "repo": "dados-apoio-loa",
+    "ref": "c8260dff5e19873e78861542a7ac428c6e20888d",
+    "sha": "c8260dff5e19873e78861542a7ac428c6e20888d"
   }
 }

@@ -77,7 +77,7 @@ dependencias = list(
   jinja2 = c(
     "volume1/jinja2/volume1.py",
     "volume1/jinja2/load_bibliotecas.tex",
-    "datapackages/apoio/data-raw/desc_base_legal_demonstrativos.xlsx")
+    "datapackages/apoio/data/desc_base_legal_demonstrativos.csv")
 )
 
 args = commandArgs(trailingOnly = TRUE)

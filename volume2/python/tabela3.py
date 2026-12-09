@@ -76,32 +76,31 @@ def gera_tabela3(pessoal, despesa, com_inativos, caminho):
 def gera_funfip(despesa, pessoal, sumario, caminho):
     aviso = 'Warning: V2 T3 FUNFIP: '
 
-    # Valores das ações do FUNFIP, com a UO de cada ação em FFP_acoes.xlsx
+    # Valores das ações do FUNFIP, com a UO de cada ação em ffp_acoes.csv
     funfip = despesa[(despesa['uo_cod'] == FUNFIP)
                      & (despesa['grupo_cod'] == 1)
                      & (despesa['ipu_cod'] != 9)
                      & ~despesa['acao_cod'].isin(ACOES_DESCONSIDERAR_FUNFIP)]
     valores = funfip.groupby(['acao_cod', 'especificacao'], as_index=False)['vlr_loa_desp'].sum()
-    acoes = le_planilha('datapackages/apoio/data-raw/FFP_acoes.xlsx').astype({'COD_UO': str})
-    valores = valores.merge(acoes.rename(columns={'COD_UO': 'uo_cod', 'ACAO': 'acao_cod'}),
-                            how='outer', indicator=True)
+    acoes = pd.read_csv('datapackages/apoio/data/ffp_acoes.csv', dtype={'uo_cod': str})
+    valores = valores.merge(acoes, how='outer', indicator=True)
 
     novas = valores[valores['_merge'] == 'left_only']
     if len(novas):
-        print(aviso + f'ações sem correspondência em FFP_acoes.xlsx: {list(novas["acao_cod"])}. '
-              'Atualizar datapackages/apoio/FFP_acoes.xlsx com volume2/data/novasAcoes_FUNFIP.csv '
-              'e depois apagar esse arquivo', file=sys.stderr)
-        novas = novas[['acao_cod', 'especificacao', 'uo_cod']]
-        novas = novas.set_axis(['ACAO', 'DESCRITIVO_ACAO', 'COD_UO'], axis=1)
-        novas.to_csv('volume2/data/novasAcoes_FUNFIP.csv', sep=';', index=False)
+        print(aviso + f'ações sem correspondência em ffp_acoes.csv: {list(novas["acao_cod"])}. '
+              'Atualizar ffp_acoes.csv no repositório dados-apoio-loa com '
+              'volume2/data/novasAcoes_FUNFIP.csv e depois apagar esse arquivo', file=sys.stderr)
+        novas = novas[['uo_cod', 'acao_cod', 'especificacao']]
+        novas = novas.rename(columns={'especificacao': 'acao_desc'})
+        novas.to_csv('volume2/data/novasAcoes_FUNFIP.csv', index=False)
     sem_valor = valores.loc[valores['_merge'] == 'right_only', 'acao_cod']
     if len(sem_valor):
-        print(aviso + f'ações de FFP_acoes.xlsx sem valor em orcamento_despesa.csv: {list(sem_valor)}',
+        print(aviso + f'ações de ffp_acoes.csv sem valor em orcamento_despesa.csv: {list(sem_valor)}',
               file=sys.stderr)
     ambos = valores[valores['_merge'] == 'both']
     for atual, esperado in ambos.loc[ambos['especificacao'] != corrige_caracteres_especiais(
-            ambos['DESCRITIVO_ACAO']), ['especificacao', 'DESCRITIVO_ACAO']].to_numpy():
-        print(aviso + f'nome da ação diferente em FFP_acoes.xlsx: {atual} ---- {esperado}', file=sys.stderr)
+            ambos['acao_desc']), ['especificacao', 'acao_desc']].to_numpy():
+        print(aviso + f'nome da ação diferente em ffp_acoes.csv: {atual} ---- {esperado}', file=sys.stderr)
 
     # Inativos civis das UOs que não pagam os inativos na própria folha
     folha = set(despesa.loc[despesa['acao_cod'].isin(ACOES_INATIVOS), 'uo_cod']) - set(UOS_MILITARES)
