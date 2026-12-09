@@ -12,10 +12,10 @@ dependencias = c("volume2/data/*.txt",
                  "volume2/jinja2/tabela4.tex.j2",
                  "volume2/jinja2/tabela5.tex.j2",
                  "volume2/jinja2/volume2.tex.j2",
-                 "bancos/manual/desc_grupos_de_despesa.xlsx",
-                 "bancos/manual/desc_fontes_de_recursos.xlsx",
-                 "bancos/manual/desc_IAG.xlsx",
-                 "bancos/manual/desc_IPU.xlsx")
+                 "datapackages/ppo/data/classificacao_despesa.csv",
+                 "datapackages/ppo/data/classificacao_fonte.csv",
+                 "datapackages/ppo/data/classificacao_ipu.csv",
+                 "datapackages/ppo/data/classificacao_iag.csv")
 
 arquivos = paste0(dependencias)
 write(arquivos, file = stdout())

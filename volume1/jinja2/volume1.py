@@ -24,11 +24,11 @@ DADOS_TABELA = {
 
 
 def base_legal(codigo):
-    banco = 'bancos/manual/desc_base_legal_demonstrativos.xlsx'
-    base = pd.read_excel(banco, sheet_name='base_legal')
-    legislacao = base.loc[base['cod'].str.strip() == codigo, 'legislacao'].str.strip()
+    banco = 'datapackages/apoio/data/desc_base_legal_demonstrativos.csv'
+    base = pd.read_csv(banco, dtype=str)
+    legislacao = base.loc[base['tabela_volume1_nome'].str.strip() == codigo, 'legislacao'].str.strip()
     if legislacao.empty:
-        sys.exit(f'Faltando base legal do demonstrativo {codigo} na planilha {banco}')
+        sys.exit(f'Faltando base legal do demonstrativo {codigo} em {banco}')
     return legislacao.iloc[0]
 
 
@@ -114,18 +114,19 @@ def prepara_t1():
 
 
 def prepara_t40():
-    banco = pd.read_csv(DADOS / 'tabela40.txt', sep=';', dtype=str).apply(lambda coluna: coluna.str.strip())
+    banco = pd.read_csv('datapackages/apoio/data/demonstrativo_despesas_obrigatorias.csv',
+                        dtype=str).apply(lambda coluna: coluna.str.strip())
     linhas = []
     for linha in banco.to_dict('records'):
-        nivel = int(linha['NIVEL'])
+        nivel = int(linha['nivel'])
         linhas.append({
-            'poder': linha['PODER'],
-            'rotulo': linha['ESPECIFICACAO'],
+            'poder': linha['poder_desc'],
+            'rotulo': linha['especificacao'],
             'nivel': nivel,
             'negrito': nivel != 2,
             'sombreado': nivel == 0,
-            'valores': [formata_valor(linha[f'DESPESA_ANO{ano}']) for ano in (1, 2, 3)],
-            'percentuais': [formata_percentual(linha[f'PERCENTUAL_ANO{ano}']) for ano in (1, 2, 3)],
+            'valores': [formata_valor(linha[f'vlr_despesa_ano{ano}']) for ano in (1, 2, 3)],
+            'percentuais': [formata_percentual(linha[f'vlr_percentual_ano{ano}']) for ano in (1, 2, 3)],
         })
 
     # Os totais do consolidado e do estado saem como TOTAL e sem sombreado
