@@ -43,6 +43,8 @@ def trata_orcamento_despesa_fonte_80_95(caminho):
     """
     qdd = le_banco(caminho)
     qdd['vlr_loa_desp'] = qdd['vlr_loa_desp'].astype(float)
+    qdd['especificacao'] = (qdd['acordo_decisao'] + ' - ' + qdd['anexo'] + ' - ' +
+                            qdd['instrumento_entrada'] + ' - ' + qdd['iniciativa'])
 
     larguras = [('funcao_cod', 2), ('subfuncao_cod', 3), ('projeto_atividade_cod', 3),
                 ('subprojeto_cod', 4), ('elemento_cod', 2)]

@@ -32,7 +32,7 @@ path = "https://raw.githubusercontent.com/splor-mg/matriz-fonte-stn-dadosmg/c88e
 resources = ["fonte_stn"]
 
 [packages.fonte_80_95]
-path = "https://raw.githubusercontent.com/splor-mg/dados-fonte-80-95-2027/1d4ccd324d3685e44a78dc7858b43dac7ad29bcc/datapackage.json"
+path = "https://raw.githubusercontent.com/splor-mg/dados-fonte-80-95/50a85050f944ed9fb62c22e3a4cd5315d388d675/datapackage.json"
 resources = ["orcamento_despesa_fonte_80_95"]
 
 [packages.siafi_2026]
