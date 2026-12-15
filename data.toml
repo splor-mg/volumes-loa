@@ -1,6 +1,6 @@
 [packages]
 
-[packages.ppo]
+[packages.ppo_2027]
 path = "https://raw.githubusercontent.com/splor-mg/dados-ppo-2027/6a3d16c2ac0b61d8a7d5e54783d175025024f9fe/datapackage.json"
 resources = [
   "classificacao_despesa",
@@ -19,9 +19,13 @@ resources = [
   "planejamento_acao"
 ]
 
+[packages.ppo_2026]
+path = "https://raw.githubusercontent.com/splor-mg/dados-ppo-2026/4d23c8dbe81f11b5d4e0103c28e704f1c1262ef2/datapackage.json"
+resources = ["orcamento_despesa", "orcamento_receita"]
+
 [packages.classificadores]
 path = "https://raw.githubusercontent.com/splor-mg/dados-classificadores/49e346ae895024cdb33e2548574cbb4ffb10ef81/datapackage.json"
-resources = ["grupo_categoria", "programa", "uo", "receita"]
+resources = ["receita"]
 
 [packages.apoio]
 path = "https://raw.githubusercontent.com/splor-mg/dados-apoio-loa/c8260dff5e19873e78861542a7ac428c6e20888d/datapackage.json"
