@@ -2,18 +2,21 @@
 Tabelas do volume 1 a partir de orcamento_despesa.csv:
 - T4: DEMONSTRATIVO DA DESPESA POR UNIDADE ORÇAMENTÁRIA SEGUNDO OS GRUPOS DE DESPESA
 - T5: DEMONSTRATIVO CONSOLIDADO DA CATEGORIA DE PESSOAL POR UNIDADE ORÇAMENTÁRIA
+- T12: DEMONSTRATIVO DA EVOLUÇÃO DA DESPESA POR CATEGORIA ECONÔMICA
 - T13: DEMONSTRATIVO CONSOLIDADO DA DESPESA
 - T14: DEMONSTRATIVO DA DESPESA POR FUNÇÃO, SUBFUNÇÃO E PROGRAMA CONFORME O VÍNCULO COM OS RECURSOS
 - T15: PROGRAMA DE TRABALHO DO GOVERNO
 - T17: DEMONSTRATIVO DA APLICAÇÃO DE RECURSOS EM PROGRAMAS DE SAÚDE E INVESTIMENTO EM TRANSPORTE
 - T23: DEMONSTRATIVO DO SERVIÇO DA DÍVIDA PÚBLICA
+- T28B: DESPESA PREVISTA E REALIZADA NO EXERCÍCIO DOS PROGRAMAS FINANCIADOS COM RECURSOS DA UNIÃO
 - T28D: DESPESA PREVISTA NA LOA DOS PROGRAMAS FINANCIADOS COM RECURSOS DA UNIÃO
 """
 import sys
 import unicodedata
 import pandas as pd
 
-from utils.python.funcoes import escreve_tabela, formatar_num, formatar_num_contabil
+from utils.python.formata_texto import corrige_caracteres_especiais
+from utils.python.funcoes import escreve_tabela, formatar_num, formatar_num_contabil, formatar_percentual
 
 GRUPOS = {1: 'pessoal', 2: 'juros', 3: 'outras', 4: 'investimentos', 5: 'inversoes', 6: 'amort', 9: 'reserva'}
 CATEGORIAS = {3: 'DESPESAS CORRENTES', 4: 'DESPESAS DE CAPITAL', 9: 'RESERVA DE CONTIGÊNCIA'}
@@ -27,16 +30,14 @@ REC_DIRETAMENTE_ARRECADADOS = [60, 61]
 ACOES_DIVIDA_INTERNA = [7886, 7030, 7043, 7658, 7003]
 ACOES_DIVIDA_EXTERNA = [7896]
 
-# Parâmetros do T28, também em volume1/R/tabela28_comum.R
+# Parâmetros do T28
 FONTES_UNIAO = [1, 2, 3, 4, 5, 6, 7, 8, 16, 17, 21, 22, 24, 36, 37, 38, 56, 57,
                 62, 63, 64, 65, 73, 84, 85, 86, 87, 88, 92, 93, 97, 98]
 FONTES_EXCLUIR = [22, 84, 85, 86, 87, 88]
 FONTES_RELATORIO = [str(fonte) for fonte in FONTES_UNIAO if fonte not in FONTES_EXCLUIR]
 FONTES_CONSIDERADAS = ', '.join(FONTES_RELATORIO[:-1]) + ' e ' + FONTES_RELATORIO[-1]
-
-
-def sem_acento(texto):
-    return unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode()
+MES = 8
+MES_EXECUTADO = {8: 'Agosto', 9: 'Setembro'}[MES]
 
 
 def gera_t4(despesa, caminho):
@@ -82,6 +83,44 @@ def gera_t5(despesa, pessoal, caminho):
     escreve_tabela(tabela[['uo_nome', 'uo_sigla'] + colunas + ['total']], caminho)
 
 
+def gera_t12(despesa, orcada, executada, caminho):
+    colunas = ['ano', 'categoria_cod', 'grupo_cod', 'modalidade_cod', 'valor']
+    categorias = executada['grupo_cod'].map({1: 3, 2: 3, 3: 3, 4: 4, 5: 4, 6: 4}).fillna(9)
+    base = pd.concat([
+        executada.assign(categoria_cod=categorias.astype(int)).rename(columns={'vlr_empenhado': 'valor'})[colunas],
+        orcada.rename(columns={'vlr_loa_desp': 'valor'})[colunas],
+        despesa.assign(ano=despesa['ano'].astype(int)).rename(columns={'vlr_loa_desp': 'valor'})[colunas],
+    ])
+    base = base[base['modalidade_cod'] != 91]
+
+    categoria = base.groupby(['ano', 'categoria_cod'], as_index=False)['valor'].sum()
+    categoria['ordem'] = categoria['categoria_cod'] * 10
+    categoria['espec'] = categoria['categoria_cod'].map(CATEGORIAS).fillna('IGN')
+
+    grupo = base.groupby(['ano', 'categoria_cod', 'grupo_cod'], as_index=False)['valor'].sum()
+    grupo['ordem'] = grupo['categoria_cod'].astype(str) + grupo['grupo_cod'].astype(str)
+    grupo['ordem'] = grupo['ordem'].astype(int)
+    grupos = despesa.drop_duplicates('grupo_cod').set_index('grupo_cod')['grupo_desc']
+    grupo['espec'] = grupo['grupo_cod'].map(grupos)
+
+    total = base.groupby('ano', as_index=False)['valor'].sum().assign(ordem=100, espec='TOTAL')
+
+    tabela = pd.concat([categoria, grupo, total])
+    tabela = tabela.pivot_table(index=['ordem', 'espec'], columns='ano', values='valor', aggfunc='sum', fill_value=0)
+    tabela = tabela.reset_index()
+    tabela = tabela[tabela['ordem'] != 99]
+    tabela['espec'] = corrige_caracteres_especiais(tabela['espec'])
+
+    colunas = ['ordem', 'espec']
+    total = tabela.iloc[-1]
+    for ano in sorted(base['ano'].unique()):
+        tabela[f'vl_{ano}'] = formatar_num_contabil(tabela[ano])
+        tabela[f'perc_{ano}'] = formatar_percentual(tabela[ano] * 100 / total[ano])
+        colunas += [f'vl_{ano}', f'perc_{ano}']
+
+    escreve_tabela(tabela[colunas], caminho)
+
+
 def gera_t13(despesa, caminho):
     base = despesa[despesa['modalidade_cod'] != 91].assign(recurso='outras')
     base.loc[base['fonte_cod'].isin([10, 11, 12, 15, 19]), 'recurso'] = 'tesouro'
@@ -93,7 +132,7 @@ def gera_t13(despesa, caminho):
     grupo = base.groupby(['categoria_cod', 'grupo_cod', 'grupo_desc', 'recurso'], as_index=False)
     grupo = grupo['vlr_loa_desp'].sum()
     grupo['ordem'] = (grupo['categoria_cod'].astype(str) + grupo['grupo_cod'].astype(str)).astype(int)
-    grupo['espec'] = grupo['grupo_desc'].map(sem_acento)
+    grupo['espec'] = grupo['grupo_desc']
 
     total = base.groupby('recurso', as_index=False)['vlr_loa_desp'].sum().assign(ordem=100, espec='TOTAL')
 
@@ -196,14 +235,10 @@ def gera_t23(despesa, caminho):
     escreve_tabela(tabela, caminho)
 
 
-def gera_t28d(despesa, receita, caminho):
-    # Sigla da UO vem da receita e o nome do programa fica sem acento, como no R
+def gera_t28d(despesa, caminho):
     tabela = despesa[despesa['fonte_cod'].isin(FONTES_UNIAO)]
-    tabela = tabela.groupby(['uo_cod', 'programa_cod'], as_index=False)['vlr_loa_desp'].sum()
-    siglas = receita[['uo_cod', 'uo_sigla']].drop_duplicates()
-    programas = despesa[['uo_cod', 'programa_cod', 'programa_desc']].drop_duplicates()
-    programas['programa_desc'] = programas['programa_desc'].map(sem_acento)
-    tabela = tabela.merge(siglas, how='left').merge(programas, how='left')
+    chave = ['uo_cod', 'uo_sigla', 'programa_cod', 'programa_desc']
+    tabela = tabela.groupby(chave, as_index=False)['vlr_loa_desp'].sum()
     tabela = tabela.sort_values(['uo_cod', 'programa_cod'], key=lambda coluna: coluna.astype(int), kind='stable')
 
     total = {'uo_sigla': 'TOTAL', 'programa_desc': 'TOTAL', 'vlr_loa_desp': tabela['vlr_loa_desp'].sum()}
@@ -213,5 +248,32 @@ def gera_t28d(despesa, receita, caminho):
     tabela['fonte_exec'] = ''
     tabela.loc[0, 'fonte_exec'] = FONTES_CONSIDERADAS
 
-    escreve_tabela(tabela[['uo_cod', 'programa_cod', 'programa_desc', 'uo_sigla', 'vlr_loa_desp', 'fonte_exec']],
-                   caminho)
+    escreve_tabela(tabela[['uo_cod', 'programa_cod', 'programa_desc', 'uo_sigla', 'vlr_loa_desp', 'fonte_exec']], caminho)
+
+
+def gera_t28b(orcada, executada, caminho):
+    siglas = orcada.drop_duplicates('uo_cod').set_index('uo_cod')['uo_sigla']
+    programas = orcada.drop_duplicates('programa_cod').set_index('programa_cod')['programa_desc']
+
+    chave = ['ano', 'uo_cod', 'programa_cod']
+    orcada = orcada[orcada['fonte_cod'].isin(FONTES_UNIAO)]
+    orcada = orcada.groupby(chave, as_index=False)['vlr_loa_desp'].sum()
+
+    executada = executada[executada['fonte_cod'].isin(FONTES_UNIAO) & (executada['mes_cod'] <= MES)]
+    executada = executada.groupby(chave, as_index=False)['vlr_liquidado'].sum().round()
+
+    tabela = orcada.merge(executada, how='outer').fillna(0)
+    tabela['uo_sigla'] = tabela['uo_cod'].map(siglas)
+    tabela['programa_desc'] = tabela['programa_cod'].map(programas)
+
+    valores = ['vlr_loa_desp', 'vlr_liquidado']
+    total = tabela[valores].sum().to_dict() | {'uo_sigla': 'TOTAL', 'programa_desc': 'TOTAL'}
+    tabela = pd.concat([tabela, pd.DataFrame([total])], ignore_index=True)
+    tabela['programa_desc'] = corrige_caracteres_especiais(tabela['programa_desc'])
+    tabela[valores] = tabela[valores].apply(formatar_num)
+
+    tabela[['mes', 'fonte_exec']] = ''
+    tabela.loc[0, ['mes', 'fonte_exec']] = [MES_EXECUTADO, FONTES_CONSIDERADAS]
+
+    colunas = ['ano', 'uo_cod', 'uo_sigla', 'programa_cod', 'programa_desc']
+    escreve_tabela(tabela[colunas + valores + ['mes', 'fonte_exec']], caminho)

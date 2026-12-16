@@ -13,8 +13,8 @@
 \hline\hline\hline
 \BLOCK{endif}
 \BLOCK{if ordem[1:2] == "0"}
-\multicolumn{1}{L{4cm}|}{ \textbf{\VAR{linha.espec}}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.5cm}|}{ \textbf{\VAR{negativo_contabil(linha["VL_DESP_" ~ ano])}}} & \multicolumn{1}{R{1.5cm}\VAR{"" if loop.last else "|"}}{ \textbf{\VAR{linha["perc_" ~ ano]}\%}}\BLOCK{endfor} \\\BLOCK{else}
-\multicolumn{1}{@{\hspace{2em}}L{4cm}|}{\VAR{linha.espec}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.5cm}|}{\VAR{negativo_contabil(linha["VL_DESP_" ~ ano])}} & \multicolumn{1}{R{1.5cm}\VAR{"" if loop.last else "|"}}{\VAR{linha["perc_" ~ ano]}\%}\BLOCK{endfor} \\\BLOCK{endif}
+\multicolumn{1}{L{4cm}|}{ \textbf{\VAR{linha.espec}}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.5cm}|}{ \textbf{\VAR{linha["vl_" ~ ano]}}} & \multicolumn{1}{R{1.5cm}\VAR{"" if loop.last else "|"}}{ \textbf{\VAR{linha["perc_" ~ ano]}\%}}\BLOCK{endfor} \\\BLOCK{else}
+\multicolumn{1}{@{\hspace{2em}}L{4cm}|}{\VAR{linha.espec}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.5cm}|}{\VAR{linha["vl_" ~ ano]}} & \multicolumn{1}{R{1.5cm}\VAR{"" if loop.last else "|"}}{\VAR{linha["perc_" ~ ano]}\%}\BLOCK{endfor} \\\BLOCK{endif}
 \BLOCK{if not loop.last}
 
 \BLOCK{endif}

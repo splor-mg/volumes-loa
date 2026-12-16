@@ -36,6 +36,11 @@ def formatar_num_contabil(serie):
     return formatar_num(serie).str.replace(r' *-(\d.+)', r'(\1)', regex=True)
 
 
+def formatar_percentual(serie):
+    """Por exemplo, 12.3456 vira '12,35'."""
+    return serie.map(lambda valor: f'{round(valor, 2) + 0:.2f}'.replace('.', ','))
+
+
 def nat(receita_cod, *naturezas):
     """
     Testa se o código da receita começa com alguma das naturezas.

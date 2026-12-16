@@ -13,10 +13,10 @@ source("utils/trataBancos/trataQDD_Fiscal.R", encoding = "UTF-8")
 
 rec_ordinario = c(10,11,12,15,19)
 
-receita = trataReceita_Fiscal("datapackages/ppo/data/orcamento_receita.csv", F)
+receita = trataReceita_Fiscal(paste0(PPO, "orcamento_receita.csv"), F)
 loa_rec = geraLoa_rec(receita)
 
-classificacao = fread("datapackages/ppo/data/classificacao_receita.csv", encoding = "UTF-8",
+classificacao = fread(paste0(PPO, "classificacao_receita.csv"), encoding = "UTF-8",
                       colClasses = list(character = "receita_cod"))
 classificacao = classificacao[receita_nivel=="DETALHE", list(RECEITA_COD = as.numeric(receita_cod), RECEITA_DESC = receita_desc)]
 
@@ -25,7 +25,7 @@ loa_rec[is.na(loa_rec)] = 0
 
 loa_rec[, ANO:=max(loa_rec$ANO)]
 
-qdd = trataQDD_Fiscal("datapackages/ppo/data/orcamento_despesa.csv", F)
+qdd = trataQDD_Fiscal(paste0(PPO, "orcamento_despesa.csv"), F)
 loa_desp = geraLoa_desp(qdd)
 loa_desp[, ANO:=max(loa_rec$ANO) - 1]
 
@@ -121,8 +121,6 @@ painel_rec1[, ordem_rec:=1:nrow(painel_rec1)]
 
 
 # ======= Banco LOA DESPESA ==========================================================
-loa_desp = adiciona_desc_volumes(loa_desp, "GRUPO")
-
 loa_desp[FONTE_COD %in% rec_ordinario, recurso := "ordinaria"]
 loa_desp[!FONTE_COD %in% rec_ordinario, recurso := "vinculada"]
 

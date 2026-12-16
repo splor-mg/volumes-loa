@@ -6,25 +6,16 @@ dependencias = list(
   # PDF das tabelas com dados gerados em R (volume1/R)
   pdf_r = c(
     "pdf/tabela1.pdf",
-    "pdf/tabela6.pdf",
     "pdf/tabela8.pdf",
-    "pdf/tabela12.pdf",
     "pdf/tabela16.pdf",
     "pdf/tabela19.pdf",
     "pdf/tabela20a.pdf",
     "pdf/tabela27.pdf",
-    "pdf/tabela28a.pdf",
-    "pdf/tabela28b.pdf",
     "pdf/tabela38.pdf"),
 
   # TXT das tabelas em R que dependem do BASE_QDD_FISCAL
   txt_qdd = c(
-    "volume1/data/tabela12.txt",
     "volume1/data/tabela27.txt"),
-
-  # TXT das tabelas em R que dependem do BASE_ORCAM_RECEITA
-  txt_receita = c(
-    "volume1/data/tabela6.txt"),
 
   # TXT das tabelas em R que dependem do BASE_ORCAM_RECEITA e do BASE_QDD_FISCAL
   txt_receita_qdd = c(
@@ -36,8 +27,10 @@ dependencias = list(
     "pdf/tabela2.pdf",
     "pdf/tabela4.pdf",
     "pdf/tabela5.pdf",
+    "pdf/tabela6.pdf",
     "pdf/tabela7.pdf",
     "pdf/tabela9.pdf",
+    "pdf/tabela12.pdf",
     "pdf/tabela13.pdf",
     "pdf/tabela14.pdf",
     "pdf/tabela15.pdf",
@@ -45,6 +38,8 @@ dependencias = list(
     "pdf/tabela18.pdf",
     "pdf/tabela23.pdf",
     "pdf/tabela26.pdf",
+    "pdf/tabela28a.pdf",
+    "pdf/tabela28b.pdf",
     "pdf/tabela28c.pdf",
     "pdf/tabela28d.pdf",
     "pdf/tabela30.pdf",
@@ -58,8 +53,10 @@ dependencias = list(
     "volume1/data/tabela3b.txt",
     "volume1/data/tabela4.txt",
     "volume1/data/tabela5.txt",
+    "volume1/data/tabela6.txt",
     "volume1/data/tabela7.txt",
     "volume1/data/tabela9.txt",
+    "volume1/data/tabela12.txt",
     "volume1/data/tabela13.txt",
     "volume1/data/tabela14.txt",
     "volume1/data/tabela15.txt",
@@ -67,6 +64,8 @@ dependencias = list(
     "volume1/data/tabela18.txt",
     "volume1/data/tabela23.txt",
     "volume1/data/tabela26.txt",
+    "volume1/data/tabela28a.txt",
+    "volume1/data/tabela28b.txt",
     "volume1/data/tabela28c.txt",
     "volume1/data/tabela28d.txt",
     "volume1/data/tabela30.txt",

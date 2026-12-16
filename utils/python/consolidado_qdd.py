@@ -6,7 +6,7 @@ import sys
 import pandas as pd
 
 from utils.python.funcoes import escreve_tabela, formatar_num, le_tabela
-from utils.python.trata_bancos import le_banco
+from utils.python.trata_bancos import PPO, le_banco
 
 CHAVE_UO = ['ano', 'poder_cod', 'poder_desc', 'orgao_cod', 'orgao_nome', 'uo_cod', 'uo_nome', 'uo_sigla']
 CHAVE_ACAO = ['funcao_cod', 'subfuncao_cod', 'programa_cod', 'identificador_cod', 'projeto_atividade_cod', 'subprojeto_cod']
@@ -30,7 +30,7 @@ def gera_consolidado(banco, caminho):
     codigo = consolidado['codigo_numerico']
     consolidado['codigo_texto'] = codigo.str[0] + '.' + codigo.str[1] + '.' + codigo.str[2:4] + '.' + codigo.str[4:6]
 
-    classificacao = le_banco('datapackages/ppo/data/classificacao_despesa.csv')
+    classificacao = le_banco(PPO / 'classificacao_despesa.csv')
     descricoes = classificacao['despesa_desc'].set_axis(
         classificacao['categoria_cod']
         + classificacao['grupo_cod']

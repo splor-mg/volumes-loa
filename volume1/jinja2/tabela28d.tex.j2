@@ -12,7 +12,7 @@
 \BLOCK{if linha.programa_desc == "TOTAL"}
 \hline
 \multicolumn{4}{c|}{ \textbf{\VAR{linha.programa_desc}}} & \multicolumn{1}{R{2cm}}{ \textbf{\VAR{linha.vlr_loa_desp}}} \\\BLOCK{else}
-\multicolumn{1}{C{1cm}|}{\VAR{linha.uo_cod}} & \multicolumn{1}{L{1.5cm}|}{\VAR{linha.uo_sigla or "NA"}} & \multicolumn{1}{C{1cm}|}{\VAR{linha.programa_cod}} & \multicolumn{1}{L{10cm}|}{\VAR{linha.programa_desc}} & \multicolumn{1}{R{2cm}}{\VAR{linha.vlr_loa_desp}} \\\BLOCK{endif}
+\multicolumn{1}{C{1cm}|}{\VAR{linha.uo_cod}} & \multicolumn{1}{L{1.5cm}|}{\VAR{linha.uo_sigla}} & \multicolumn{1}{C{1cm}|}{\VAR{linha.programa_cod}} & \multicolumn{1}{L{10cm}|}{\VAR{linha.programa_desc}} & \multicolumn{1}{R{2cm}}{\VAR{linha.vlr_loa_desp}} \\\BLOCK{endif}
 \BLOCK{if not loop.last}
 
 \BLOCK{endif}

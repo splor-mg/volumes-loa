@@ -1,6 +1,7 @@
 library(data.table)
 
-df <- fread("datapackages/ppo/data/orcamento_despesa.csv", encoding = "UTF-8")
+ANO_DOC = readLines("utils/ano.txt", warn = F)
+df <- fread(paste0("datapackages/ppo_", ANO_DOC, "/data/orcamento_despesa.csv"), encoding = "UTF-8")
 
 base <- copy(df)
 names(base) <- toupper(names(base))

@@ -1,7 +1,7 @@
 trataQDD_Fiscal = function(caminho, realizarTeste = TRUE){
 
   #=====================================================================================
-  # Função para abrir o banco datapackages/ppo/data/orcamento_despesa.csv
+  # Função para abrir o banco datapackages/ppo_<ano>/data/orcamento_despesa.csv
   #=====================================================================================
 
   ppo = fread(caminho, encoding = "UTF-8")
@@ -22,7 +22,8 @@ trataQDD_Fiscal = function(caminho, realizarTeste = TRUE){
                       ELEMENTO_DESPESA = elemento_cod, FONTE = fonte_cod, IPU = ipu_cod, FUNCAO = funcao_cod,
                       SUB_FUNCAO = subfuncao_cod, PROGRAMA = programa_cod, IDENT_PROJATIV = identificador_cod,
                       PROJ_ATIV = projeto_atividade_cod, ACAO = acao_cod, SUB_PROJETO = subprojeto_cod,
-                      IAG = iag_cod, NOME_ACAO = texto(acao_desc), NOME_PROGRAMA = texto(programa_desc))]
+                      IAG = iag_cod, NOME_ACAO = texto(acao_desc), NOME_PROGRAMA = texto(programa_desc),
+                      GRUPO_DESC = texto(grupo_desc))]
 
   return(qdd)
   }
@@ -158,7 +159,7 @@ geraLoa_desp = function(qdd){
                   "MODALIDADE_COD", "ELEMENTO_COD", "FONTE_COD", "IPU_COD", "VL_LOA_DESP", "ACAO_DESC", "IAG_COD" ))
 
   return(qdd[, c("ANO", "UO_COD", "FUNCAO_COD", "SUBFUNCAO_COD", "PROGRAMA_COD",
-                 "ACAO_COD", "ACAO_DESC", "CATEGORIA_COD", "GRUPO_COD",
+                 "ACAO_COD", "ACAO_DESC", "CATEGORIA_COD", "GRUPO_COD", "GRUPO_DESC",
                  "MODALIDADE_COD", "ELEMENTO_COD", "FONTE_COD", "IPU_COD", "IAG_COD", "VL_LOA_DESP" ), with=F])
 
 }

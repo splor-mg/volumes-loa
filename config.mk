@@ -8,7 +8,6 @@ PDF_R_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R pdf
 PDF_PYTHON_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R pdf_python 2> logs/log.Rout)
 TXT_PYTHON_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R txt_python 2> logs/log.Rout)
 TXT_QDD_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R txt_qdd 2> logs/log.Rout)
-TXT_RECEITA_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R txt_receita 2> logs/log.Rout)
 TXT_RECEITA_QDD_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R txt_receita_qdd 2> logs/log.Rout)
 DEPENDENCIAS_V1 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v1.R jinja2 2> logs/log.Rout)
 DEPENDENCIAS_V2 := $(shell Rscript $(VERBOSE) utils/makefile/gera_dependencias_v2.R 2> logs/log.Rout)

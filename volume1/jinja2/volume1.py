@@ -165,7 +165,7 @@ else:
     contexto = {'linhas': le_tabela(DADOS_TABELA.get(nome, DADOS / f'{nome}.txt')).to_dict('records')}
 if nome in ('tabela6', 'tabela12'):
     colunas = contexto['linhas'][0]
-    contexto['anos'] = sorted(int(coluna[-4:]) for coluna in colunas if coluna.startswith('VL'))
+    contexto['anos'] = sorted(int(coluna[-4:]) for coluna in colunas if coluna.startswith('vl_'))
 
 tex = renderiza(JINJA2, nome, base_legal=base_legal, negativo_contabil=negativo_contabil,
                 formata_receita_cod=formata_receita_cod, **contexto)

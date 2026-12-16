@@ -2,9 +2,14 @@
 Leitura dos bancos usados na geração dos volumes.
 """
 import sys
+from pathlib import Path
+
 import pandas as pd
 
 from utils.python.formata_texto import corrige_caracteres_especiais
+
+ANO = int(Path('utils/ano.txt').read_text())
+PPO = Path(f'datapackages/ppo_{ANO}/data')
 
 
 def le_planilha(caminho):

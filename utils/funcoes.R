@@ -1,5 +1,7 @@
 suppressWarnings(suppressMessages(require(data.table))); suppressWarnings(suppressMessages(require(readxl)))
 
+PPO = paste0("datapackages/ppo_", readLines("utils/ano.txt", warn = F), "/data/")
+
 mergeDT <- function(x,y, ...) {
 
   # ========================================================
@@ -303,31 +305,6 @@ is_receitas_previdenciarias = function(base){
   return(base$RECEITAS_PREV)
 
 }
-
-adiciona_desc_volumes = function(base, column) {
-  arquivos = c(GRUPO = "grupo_categoria", UO = "uo", PROGRAMA = "programa")
-
-  if(!column %in% names(arquivos)) {
-    stop(paste("adiciona_desc_volumes não pode ser utilizada para coluna", column))
-  }
-
-  cod = paste0(column, "_COD")
-  desc = ifelse(column == "UO", "UO_SIGLA", paste0(column, "_DESC"))
-
-  aux = fread(paste0("datapackages/classificadores/data/", arquivos[column], ".csv"), encoding = "UTF-8")
-  names(aux) = toupper(names(aux))
-  aux = unique(aux[, c("ANO", cod, desc), with = FALSE], by = c("ANO", cod))
-  setnames(aux, "ANO", "ANO_DESC")
-
-  result = data.table::copy(base)
-  result[, ANO_DESC := pmin(ANO, max(aux$ANO_DESC))]
-  result = merge(result, aux, by = c("ANO_DESC", cod), all.x = TRUE, sort = FALSE)
-  result[, ANO_DESC := NULL]
-  setcolorder(result, append(names(base), desc, after = match(cod, names(base))))
-
-  result
-}
-
 
 base_legal <- function(id_demonstrativo) {
   banco <- "datapackages/apoio/data/desc_base_legal_demonstrativos.csv"

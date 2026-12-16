@@ -1,6 +1,8 @@
 # ===================================================
 # Gera todas as dependências do volume 3
 
+PPO = paste0("datapackages/ppo_", readLines("utils/ano.txt", warn = F), "/data/")
+
 dependencias = c("volume3/data/*.txt",
                  "volume3/jinja2/volume3.py",
                  "volume3/jinja2/consolidado1.tex.j2",
@@ -15,7 +17,7 @@ dependencias = c("volume3/data/*.txt",
                  "volume3/jinja2/tabela4.tex.j2",
                  "volume3/jinja2/tabela5.tex.j2",
                  "volume3/jinja2/volume3.tex.j2",
-                 "datapackages/ppo/data/classificacao_investimento.csv")
+                 paste0(PPO, "classificacao_investimento.csv"))
 
 arquivos = paste0(dependencias)
 write(arquivos, file = stdout())

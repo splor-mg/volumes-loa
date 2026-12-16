@@ -2,9 +2,11 @@
 
 include config.mk
 
-PPO := datapackages/ppo/data
+ANO := $(shell cat utils/ano.txt)
+PPO := datapackages/ppo_$(ANO)/data
 SIAFI_RECEITA := $(wildcard datapackages/siafi_*/data/receita.csv.gz)
 SIAFI_EXECUCAO := $(wildcard datapackages/siafi_*/data/execucao.csv.gz)
+PPO_ANTERIOR := $(wildcard datapackages/ppo_$(shell expr $(ANO) - 1)/data/*.csv)
 
 #====================================================================
 # PHONY TARGETS
@@ -168,15 +170,11 @@ pdf/tabela40.pdf: datapackages/apoio/data/demonstrativo_despesas_obrigatorias.cs
 	@python3 -m volume1.jinja2.volume1 tabela40 2>> logs/warningsV1.Rout
 	@echo "---------------------------------------------------------------"
 
-$(subst volume1/data/,volume1/%/,$(TXT_PYTHON_V1)): volume1/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/orcamento_despesa_investimento.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv $(PPO)/planejamento_acao.csv datapackages/apoio/data/memoria_calculo.xlsx utils/volume1/indice_crianca_adolescente.txt
+$(subst volume1/data/,volume1/%/,$(TXT_PYTHON_V1)): volume1/python/*.py utils/python/*.py $(PPO)/orcamento_despesa.csv $(PPO)/orcamento_despesa_investimento.csv $(PPO)/orcamento_pessoal.csv $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv $(PPO)/planejamento_acao.csv datapackages/apoio/data/memoria_calculo.xlsx utils/volume1/indice_crianca_adolescente.txt $(SIAFI_RECEITA) $(SIAFI_EXECUCAO) $(PPO_ANTERIOR) datapackages/classificadores/data/receita.csv
 	@echo "Atualizando volume1/data/ tabelas em Python..."
 	@python3 -m volume1.python.volume1 2>> logs/logv1.Rout
 
 $(TXT_QDD_V1): volume1/data/%.txt: volume1/R/%.R $(PPO)/orcamento_despesa.csv volume2/data/sumario.txt
-	@echo "Atualizando volume1/data/$*.txt..."
-	@Rscript $(VERBOSE) volume1/R/$*.R 2>> logs/logv1.Rout
-
-$(TXT_RECEITA_V1): volume1/data/%.txt: volume1/R/%.R $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv
 	@echo "Atualizando volume1/data/$*.txt..."
 	@Rscript $(VERBOSE) volume1/R/$*.R 2>> logs/logv1.Rout
 
@@ -187,18 +185,6 @@ $(TXT_RECEITA_QDD_V1): volume1/data/%.txt: volume1/R/%.R $(PPO)/orcamento_receit
 volume1/%/tabela25a.txt volume1/%/tabela25b.txt: volume1/R/tabela25.R $(PPO)/orcamento_receita.csv $(PPO)/classificacao_receita.csv $(PPO)/orcamento_despesa.csv volume2/data/sumario.txt
 	@echo "Atualizando volume1/data/tabela25a.txt e tabela25b.txt..."
 	@Rscript $(VERBOSE) volume1/R/tabela25.R 2>> logs/logv1.Rout
-
-volume1/data/tabela6.txt: $(SIAFI_RECEITA)
-
-volume1/data/tabela12.txt: $(SIAFI_EXECUCAO)
-
-volume1/data/tabela28a.txt: volume1/R/tabela28a.R volume1/R/tabela28_comum.R $(SIAFI_RECEITA)
-	@echo "Atualizando volume1/data/tabela28a.txt..."
-	@Rscript $(VERBOSE) volume1/R/tabela28a.R 2>> logs/logv1.Rout
-
-volume1/data/tabela28b.txt: volume1/R/tabela28b.R volume1/R/tabela28_comum.R $(SIAFI_EXECUCAO)
-	@echo "Atualizando volume1/data/tabela28b.txt..."
-	@Rscript $(VERBOSE) volume1/R/tabela28b.R 2>> logs/logv1.Rout
 
 volume1/data/tabela20a.txt: volume1/R/tabela20a.R $(PPO)/orcamento_despesa.csv $(PPO)/orcamento_receita.csv
 	@echo "Atualizando volume1/data/tabela20a.txt..."

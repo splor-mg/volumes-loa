@@ -2,9 +2,11 @@
 Tabelas do volume 1 a partir de orcamento_receita.csv:
 - T2: DEMONSTRATIVO DA RECEITA CORRENTE FISCAL
 - T3: DEMONSTRATIVO DA RECEITA E DESPESA SEGUNDO AS CATEGORIAS ECONÔMICAS
+- T6: DEMONSTRATIVO DA EVOLUÇÃO DA RECEITA POR CATEGORIA ECONÔMICA
 - T7: QUADRO GERAL DA RECEITA
 - T9: DEMONSTRATIVO DA RECEITA ORÇAMENTÁRIA CORRENTE ORDINÁRIA
 - T18: DEMONSTRATIVO DA APLICAÇÃO DE RECURSOS NAS AÇÕES E SERVIÇOS PÚBLICOS DE SAÚDE
+- T28A: RECEITA PREVISTA E REALIZADA NO EXERCÍCIO DOS PROGRAMAS FINANCIADOS COM RECURSOS DA UNIÃO
 - T28C: RECEITA PREVISTA NA LOA DOS PROGRAMAS FINANCIADOS COM RECURSOS DA UNIÃO
 """
 import sys
@@ -12,9 +14,9 @@ import sys
 import pandas as pd
 
 from utils.python.formata_texto import corrige_caracteres_especiais
-from utils.python.funcoes import escreve_tabela, formatar_num, formatar_num_contabil, nat
+from utils.python.funcoes import escreve_tabela, formatar_num, formatar_num_contabil, formatar_percentual, nat
 from utils.python.quadro_receita import VALORES, gera_quadro_receita
-from volume1.python.despesa import CATEGORIAS, FONTES_CONSIDERADAS, FONTES_UNIAO, sem_acento
+from volume1.python.despesa import CATEGORIAS, FONTES_CONSIDERADAS, FONTES_UNIAO, MES, MES_EXECUTADO
 
 # Parâmetros do T9
 REC_ORDINARIO = [10, 15, 19]
@@ -35,12 +37,11 @@ def gera_t2(receita, caminho):
 def gera_t3(receita, despesa, classificacao, caminho, caminho_resumo):
     base = despesa[despesa['modalidade_cod'] != 91]
     categoria = base['categoria_cod'].astype(str)
-    grupo_desc = base['grupo_desc'].map(sem_acento)
 
     # Despesa: categorias (30, 40, 90), na ordem em que aparecem no banco, e grupos (31, 32...)
     chave = categoria + '0. ' + base['categoria_cod'].map(CATEGORIAS).fillna('IGN')
     categorias = base.groupby(chave.rename('despesa_desc'), sort=False)['vlr_loa_desp'].sum()
-    chave = categoria + base['grupo_cod'].astype(str) + '. ' + grupo_desc
+    chave = categoria + base['grupo_cod'].astype(str) + '. ' + base['grupo_desc']
     grupos_desp = base.groupby(chave.rename('despesa_desc'))['vlr_loa_desp'].sum()
 
     desp = pd.concat([grupos_desp.rename('vl_desp').reset_index(),
@@ -113,6 +114,40 @@ def gera_t3(receita, despesa, classificacao, caminho, caminho_resumo):
     resumo[valores] = resumo[valores].apply(formatar_num_contabil)
     escreve_tabela(resumo[['ordem', 'receita_desc', 'vl_rec_total', 'despesa_desc', 'vl_desp_total']],
                    caminho_resumo)
+
+
+def gera_t6(receita, orcada, executada, classificacao, caminho):
+    colunas = ['ano', 'receita_cod', 'valor']
+    base = pd.concat([
+        executada.rename(columns={'vlr_efetivado_ajustado': 'valor'})[colunas],
+        orcada.rename(columns={'vlr_loa_rec': 'valor'})[colunas],
+        receita.assign(ano=receita['ano'].astype(int)).rename(columns={'vlr_loa_rec': 'valor'})[colunas],
+    ])
+
+    # Categorias (1, 2, 9) e origens (11, 12...), sem intraorçamentárias
+    base = base[~nat(base['receita_cod'], 7)]
+    origens = base[~nat(base['receita_cod'], 9)]
+    base = pd.concat([base.assign(receita_cod=base['receita_cod'].str[0]),
+                      origens.assign(receita_cod=origens['receita_cod'].str[:2])])
+    base['receita_cod'] = base['receita_cod'].str.ljust(13, '0')
+
+    tabela = base.pivot_table(index='receita_cod', columns='ano', values='valor', aggfunc='sum', fill_value=0)
+    tabela = tabela.round().reset_index()
+    tabela['cod_texto'] = tabela['receita_cod'].str.replace(r'(.{4})(..)(.)(.)(..)(...)', r'\1.\2.\3.\4.\5.\6', regex=True)
+    tabela = tabela.merge(classificacao, how='left')
+
+    anos = sorted(base['ano'].unique())
+    categorias = tabela['receita_cod'].str[1:] == '0' * 12
+    total = tabela.loc[categorias, anos].sum().to_dict() | {'receita_desc': 'TOTAL'}
+    tabela = pd.concat([tabela, pd.DataFrame([total])], ignore_index=True)
+
+    colunas = ['receita_cod', 'receita_desc']
+    for ano in anos:
+        tabela[f'vl_{ano}'] = formatar_num_contabil(tabela[ano])
+        tabela[f'perc_{ano}'] = formatar_percentual(tabela[ano] * 100 / total[ano])
+        colunas += [f'vl_{ano}', f'perc_{ano}']
+
+    escreve_tabela(tabela[colunas], caminho)
 
 
 def gera_t7_t9(receita, classificacao, nome, caminho):
@@ -208,6 +243,38 @@ def gera_t18(receita, despesa, caminho):
     tabela = pd.concat([tabela, c], ignore_index=True)
 
     escreve_tabela(tabela[['espec', 'nvl', 'VL_LOA', 'cod']], caminho)
+
+
+def gera_t28a(orcada, executada, classificacao, caminho):
+    orcada = orcada[orcada['fonte_cod'].isin(FONTES_UNIAO)]
+    orcada = orcada.groupby(['ano', 'receita_cod', 'receita_desc'], as_index=False)
+    orcada = orcada['vlr_loa_rec'].sum()
+
+    executada = executada[(executada['vlr_efetivado_ajustado'] != 0)
+                          & executada['fonte_cod'].isin(FONTES_UNIAO)
+                          & (executada['mes_cod'] <= MES)]
+    executada = executada.groupby(['ano', 'receita_cod'], as_index=False)
+    executada = executada['vlr_efetivado_ajustado'].sum().round()
+
+    # Receitas sem previsão ficam com a descrição de datapackages/classificadores
+    descricoes = classificacao.drop_duplicates('receita_cod')
+    descricoes = descricoes.set_index('receita_cod')['receita_desc']
+    tabela = orcada.merge(executada, how='outer')
+    tabela['receita_desc'] = tabela['receita_desc'].fillna(tabela['receita_cod'].map(descricoes))
+    tabela['cod_texto'] = tabela['receita_cod'].str.replace(r'(.{4})(..)(.)(.)(..)(...)', r'\1.\2.\3.\4.\5.\6', regex=True)
+
+    valores = ['vlr_loa_rec', 'vlr_efetivado_ajustado']
+    tabela[valores] = tabela[valores].fillna(0)
+    total = tabela[valores].sum().to_dict() | {'receita_desc': 'TOTAL'}
+    tabela = pd.concat([tabela, pd.DataFrame([total])], ignore_index=True)
+    tabela['receita_desc'] = corrige_caracteres_especiais(tabela['receita_desc'])
+    tabela[valores] = tabela[valores].apply(formatar_num)
+
+    tabela[['mes', 'fonte_exec']] = ''
+    tabela.loc[0, ['mes', 'fonte_exec']] = [MES_EXECUTADO, FONTES_CONSIDERADAS]
+
+    colunas = ['ano', 'cod_texto', 'receita_desc'] + valores + ['mes', 'fonte_exec']
+    escreve_tabela(tabela[colunas], caminho)
 
 
 def gera_t28c(receita, caminho):

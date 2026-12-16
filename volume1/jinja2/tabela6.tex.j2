@@ -11,12 +11,12 @@
 \multicolumn{1}{C{2cm}|}{\VAR{ano}} & \multicolumn{1}{C{1cm}|}{\%} & 
 \BLOCK{endfor}
 \multicolumn{1}{C{2cm}|}{\VAR{anos[-1]}} & \multicolumn{1}{C{1cm}}{\%} \\\hline\BLOCK{for linha in linhas}
-\BLOCK{if linha.RECEITA_DESC == "TOTAL"}
+\BLOCK{if linha.receita_desc == "TOTAL"}
 \hline\hline\hline
 \BLOCK{endif}
-\BLOCK{if linha.RECEITA_DESC == "TOTAL" or (linha.RECEITA_COD[1:3] == ".0" and linha.RECEITA_COD|length > 3)}
-\multicolumn{1}{L{5cm}|}{ \textbf{\VAR{linha.RECEITA_DESC}}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.2cm}|}{ \textbf{\VAR{negativo_contabil(linha["VL_" ~ ano])}}} & \multicolumn{1}{R{\VAR{"1.5" if loop.index == 4 else "1.3"}cm}\VAR{"" if loop.last else "|"}}{ \textbf{\VAR{linha["perc_" ~ ano]}\VAR{"" if loop.last else "\\%"}}}\BLOCK{endfor} \\\BLOCK{else}
-\multicolumn{1}{@{\hspace{2em}}L{5cm}|}{\VAR{linha.RECEITA_DESC}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.2cm}|}{\VAR{negativo_contabil(linha["VL_" ~ ano])}} & \multicolumn{1}{R{1.3cm}\VAR{"" if loop.last else "|"}}{\VAR{linha["perc_" ~ ano]}\VAR{"" if loop.last else "\\%"}}\BLOCK{endfor} \\\BLOCK{endif}
+\BLOCK{if linha.receita_desc == "TOTAL" or linha.receita_cod[1:2] == "0"}
+\multicolumn{1}{L{5cm}|}{ \textbf{\VAR{linha.receita_desc}}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.2cm}|}{ \textbf{\VAR{linha["vl_" ~ ano]}}} & \multicolumn{1}{R{\VAR{"1.5" if loop.index == 4 else "1.3"}cm}\VAR{"" if loop.last else "|"}}{ \textbf{\VAR{linha["perc_" ~ ano]}\VAR{"" if loop.last else "\\%"}}}\BLOCK{endfor} \\\BLOCK{else}
+\multicolumn{1}{@{\hspace{2em}}L{5cm}|}{\VAR{linha.receita_desc}}\BLOCK{for ano in anos} & \multicolumn{1}{R{2.2cm}|}{\VAR{linha["vl_" ~ ano]}} & \multicolumn{1}{R{1.3cm}\VAR{"" if loop.last else "|"}}{\VAR{linha["perc_" ~ ano]}\VAR{"" if loop.last else "\\%"}}\BLOCK{endfor} \\\BLOCK{endif}
 \BLOCK{if not loop.last}
 
 \BLOCK{endif}

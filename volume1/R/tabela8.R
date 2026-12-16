@@ -21,7 +21,7 @@ source("utils/trataBancos/trataReceita_Fiscal.R", encoding = "UTF-8")
 # ============================================================
 # Nova codificação da receita
 
-receita = trataReceita_Fiscal("datapackages/ppo/data/orcamento_receita.csv", F)
+receita = trataReceita_Fiscal(paste0(PPO, "orcamento_receita.csv"), F)
 rec = geraLoa_rec(receita)
 rec[, RECEITA_COD_2 := RECEITA_COD]
 rcl = demonstr_rcl(rec)
