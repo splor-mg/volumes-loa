@@ -8,12 +8,12 @@ import pandas as pd
 from pathlib import Path
 
 from utils.python.funcoes import escreve_tabela, formatar_num_tabela
-from utils.python.trata_bancos import trata_orcamento_obras, trata_planejamento_acao
+from utils.python.trata_bancos import PPO, trata_orcamento_obras, trata_planejamento_acao
 
 DADOS = Path('volume4/data')
 
-obras = trata_orcamento_obras('datapackages/ppo/data/orcamento_obras.csv')
-acoes = trata_planejamento_acao('datapackages/ppo/data/planejamento_acao.csv')
+obras = trata_orcamento_obras(PPO / 'orcamento_obras.csv')
+acoes = trata_planejamento_acao(PPO / 'planejamento_acao.csv')
 
 
 # Gera o sumário ---------------------------------------------------------------

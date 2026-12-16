@@ -5,7 +5,7 @@ from pathlib import Path
 
 from utils.python.funcoes import le_tabela
 from utils.python.latex import compila, renderiza
-from utils.python.trata_bancos import le_banco
+from utils.python.trata_bancos import PPO, le_banco
 
 NOME = 'volume4'
 DADOS = Path('volume4/data')
@@ -65,7 +65,7 @@ def prepara_tabela2(sumario):
 
 
 def prepara_anexo():
-    anexo = le_banco('datapackages/ppo/data/classificacao_municipio.csv')
+    anexo = le_banco(PPO / 'classificacao_municipio.csv')
     anexo = anexo.sort_values('municipio_cod', key=lambda coluna: coluna.astype(int))
     regioes = []
     regiao_cod = anexo['regiao_geografica_intermediaria_cod'].astype(int)

@@ -3,10 +3,13 @@ Confere se orcamento_despesa_fonte_80_95.csv tem os mesmos valores das fontes 80
 As divergências ficam em logs/logv7_divergencias_orcamento_despesa.csv
 """
 import sys
+from pathlib import Path
+
 import pandas as pd
 
 
-orcamento = pd.read_csv('datapackages/ppo/data/orcamento_despesa.csv')
+ano = Path('utils/ano.txt').read_text().strip()
+orcamento = pd.read_csv(f'datapackages/ppo_{ano}/data/orcamento_despesa.csv')
 orcamento = orcamento[orcamento['fonte_cod'].isin([80, 95])]
 fonte_80_95 = pd.read_csv('datapackages/fonte_80_95/data/orcamento_despesa_fonte_80_95.csv')
 orcamento = orcamento[orcamento.columns.intersection(fonte_80_95.columns)]

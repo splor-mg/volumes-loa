@@ -8,14 +8,13 @@ import sys
 from pathlib import Path
 
 from utils.python.funcoes import escreve_tabela
-from utils.python.trata_bancos import trata_orcamento_despesa_investimento, trata_planejamento_acao
+from utils.python.trata_bancos import PPO, trata_orcamento_despesa_investimento, trata_planejamento_acao
 from volume3.python.consolidados import gera_consolidado1, gera_consolidado2, gera_consolidado3
-from volume3.python.tabelas import (CHAVE, gera_tabela1, gera_tabela2, gera_tabela3, gera_tabela4,
-                                    gera_tabela5)
+from volume3.python.tabelas import CHAVE, gera_tabela1, gera_tabela2, gera_tabela3, gera_tabela4, gera_tabela5
 
 DADOS = Path('volume3/data')
 
-qdd = trata_orcamento_despesa_investimento('datapackages/ppo/data/orcamento_despesa_investimento.csv')
+qdd = trata_orcamento_despesa_investimento(PPO / 'orcamento_despesa_investimento.csv')
 for coluna in CHAVE:
     qdd[coluna] = qdd[coluna].astype(int)
 
@@ -29,7 +28,7 @@ qdd['orgao'] = (qdd['orgao_cod'].str.replace(r'(.)(..)(.)', r'\1.\2.\3', regex=T
                 + ' - ' + qdd['uo_sigla'])
 
 # Finalidade e produto de cada ação
-acoes = trata_planejamento_acao('datapackages/ppo/data/planejamento_acao.csv')
+acoes = trata_planejamento_acao(PPO / 'planejamento_acao.csv')
 acoes = acoes.rename(columns={'uo_acao_cod': 'uo_cod'})
 
 colunas = ['uo_cod',

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from utils.python.funcoes import le_tabela
 from utils.python.latex import compila, renderiza
-from utils.python.trata_bancos import le_banco
+from utils.python.trata_bancos import PPO, le_banco
 
 NOME = 'volume3'
 DADOS = Path('volume3/data')
@@ -69,7 +69,7 @@ def prepara_uos():
 
 
 def prepara_detalhamento():
-    classificacao = le_banco('datapackages/ppo/data/classificacao_investimento.csv')
+    classificacao = le_banco(PPO / 'classificacao_investimento.csv')
     naturezas = classificacao[classificacao['natureza_invest_cod'] != classificacao['categoria_invest_cod']]
     detalhamento = []
     for (_, categoria), grupo in naturezas.groupby(['categoria_invest_cod', 'categoria_invest_desc']):

@@ -13,7 +13,7 @@ source("utils/trataBancos/trataQDD_Fiscal.R", encoding = "UTF-8")
 
 banco <- trataQDD_Fiscal("volume6/data/orcamento_despesa_fonte_stn.csv")
 
-poderes <- unique(fread("datapackages/ppo/data/orcamento_despesa.csv", encoding = "UTF-8")[
+poderes <- unique(fread(paste0(PPO, "orcamento_despesa.csv"), encoding = "UTF-8")[
   , list(cod_poder = poder_cod, poder = poder_desc)])
 
 # banco[, cod_funcao := paste0(FUNCAO,
